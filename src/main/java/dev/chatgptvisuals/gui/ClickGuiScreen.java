@@ -3,9 +3,7 @@ package dev.chatgptvisuals.gui;
 import dev.chatgptvisuals.ChatGPTVisuals;
 import dev.chatgptvisuals.module.ModuleCategory;
 import dev.chatgptvisuals.module.VisualModule;
-import dev.chatgptvisuals.module.setting.BooleanSetting;
 import dev.chatgptvisuals.module.setting.ModuleSetting;
-import dev.chatgptvisuals.module.setting.NumberSetting;
 import dev.chatgptvisuals.util.Animation;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
@@ -63,7 +61,7 @@ public final class ClickGuiScreen extends Screen {
 
         context.drawTextWithShadow(textRenderer, ui("CHATGPT VISUALS"), left + 22, top + 16, 0xFFF4F7FC);
         context.drawTextWithShadow(textRenderer, ui("A CLEAN VISUAL EXPERIENCE"), left + 22, top + 34, 0xFF8796AA);
-        context.drawTextWithShadow(textRenderer, ui("1.0.0  /  FABRIC 1.21.11"), left + panelWidth - 178, top + 25, 0xFF9BAAC0);
+        context.drawTextWithShadow(textRenderer, ui("FABRIC 1.21.11"), left + panelWidth - 350, top + 25, 0xFF9BAAC0);
 
         int sidebarX = left + 14;
         int sidebarY = top + 78;
@@ -92,7 +90,7 @@ public final class ClickGuiScreen extends Screen {
         int listW = selected == null ? mainW : Math.max(190, mainW - 190);
         int rowH = 47;
         int index = 0;
-        for (VisualModule module : ChatGPTVisuals.MODULES.byCategory(category)) {
+        for (VisualModule module : visibleModules()) {
             int y = listY + index * rowH - scroll;
             if (y + 40 > listY && y < top + panelHeight - 12) {
                 boolean hovered = mouseX >= listX && mouseX <= listX + listW && mouseY >= y && mouseY <= y + 40;
@@ -155,7 +153,7 @@ public final class ClickGuiScreen extends Screen {
             int listY = sidebarY + 48;
             int listW = selected == null ? mainW : Math.max(190, mainW - 190);
             int index = 0;
-            for (VisualModule module : ChatGPTVisuals.MODULES.byCategory(category)) {
+            for (VisualModule module : visibleModules()) {
                 int y = listY + index * 47 - scroll;
                 if (inside(click, listX, y, listX + listW, y + 40)) {
                     if (click.x() >= listX + listW - 52) module.toggle();
@@ -182,7 +180,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        int count = ChatGPTVisuals.MODULES.byCategory(category).size();
+        int count = visibleModules().size();
         int max = Math.max(0, count * 47 - 250);
         scroll = Math.max(0, Math.min(max, scroll - (int) (verticalAmount * 28)));
         return true;
