@@ -178,6 +178,21 @@ public final class ClickGuiScreen extends Screen {
                     sy += 48;
                 }
             }
+        } else if (click.button() == 1 && selected != null) {
+            int mainX = left + 14 + 132 + 16;
+            int mainW = left + panelWidth - mainX - 16;
+            int sx = mainX + mainW - 176;
+            int sy = top + 78 + 48 + 53;
+            for (ModuleSetting setting : selected.settings()) {
+                if (inside(click, sx + 8, sy, sx + 168, sy + 42)) {
+                    if (setting instanceof NumberSetting number) {
+                        number.reverse();
+                        dev.chatgptvisuals.config.ConfigManager.save();
+                    }
+                    return true;
+                }
+                sy += 48;
+            }
         }
         return super.mouseClicked(click, doubled);
     }
