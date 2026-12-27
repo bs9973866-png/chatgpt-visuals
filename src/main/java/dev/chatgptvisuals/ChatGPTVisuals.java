@@ -2,6 +2,8 @@ package dev.chatgptvisuals;
 
 import dev.chatgptvisuals.gui.ClickGuiScreen;
 import dev.chatgptvisuals.hud.HudEditorScreen;
+import dev.chatgptvisuals.hud.HudManager;
+import dev.chatgptvisuals.hud.HudRenderer;
 import dev.chatgptvisuals.module.ModuleManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -13,6 +15,7 @@ import org.lwjgl.glfw.GLFW;
 public final class ChatGPTVisuals implements ClientModInitializer {
     public static final String NAME = "ChatGPT Visuals";
     public static final ModuleManager MODULES = new ModuleManager();
+    public static final HudManager HUD = new HudManager();
 
     private static KeyBinding clickGuiKey;
     private static KeyBinding hudEditorKey;
@@ -20,6 +23,7 @@ public final class ChatGPTVisuals implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         MODULES.registerDefaults();
+        HudRenderer.register();
 
         clickGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.chatgpt_visuals.click_gui",
