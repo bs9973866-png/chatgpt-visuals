@@ -36,14 +36,14 @@ public final class HudRenderer {
             int width = client.textRenderer.getWidth(content) + 16;
             int height = 22;
 
-            context.getMatrices().push();
+            context.getMatrices().pushMatrix();
             context.getMatrices().translate(x, y);
-            context.getMatrices().scale(scale, scale, 1.0f);
+            context.getMatrices().scale(scale, scale);
             context.fill(0, 0, width, height, 0xC9101722);
             context.fill(0, 0, 2, height, 0xFF9FC4FF);
             context.fill(2, 0, width, 1, 0xFF34445A);
             context.drawTextWithShadow(client.textRenderer, Text.literal(content), 8, 7, 0xFFF0F4FA);
-            context.getMatrices().pop();
+            context.getMatrices().popMatrix();
         }
     }
 
