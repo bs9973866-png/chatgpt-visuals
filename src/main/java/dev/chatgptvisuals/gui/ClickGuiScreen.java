@@ -156,7 +156,10 @@ public final class ClickGuiScreen extends Screen {
             for (VisualModule module : visibleModules()) {
                 int y = listY + index * 47 - scroll;
                 if (inside(click, listX, y, listX + listW, y + 40)) {
-                    if (click.x() >= listX + listW - 52) module.toggle();
+                    if (click.x() >= listX + listW - 52) {
+                        module.toggle();
+                        dev.chatgptvisuals.config.ConfigManager.save();
+                    }
                     selected = module;
                     return true;
                 }
@@ -169,6 +172,7 @@ public final class ClickGuiScreen extends Screen {
                 for (ModuleSetting setting : selected.settings()) {
                     if (inside(click, sx + 8, sy, sx + 168, sy + 42)) {
                         setting.cycle();
+                        dev.chatgptvisuals.config.ConfigManager.save();
                         return true;
                     }
                     sy += 48;
@@ -184,6 +188,12 @@ public final class ClickGuiScreen extends Screen {
         int max = Math.max(0, count * 47 - 250);
         scroll = Math.max(0, Math.min(max, scroll - (int) (verticalAmount * 28)));
         return true;
+    }
+
+    @Override
+    public void close() {
+        dev.chatgptvisuals.config.ConfigManager.save();
+        super.close();
     }
 
     @Override
