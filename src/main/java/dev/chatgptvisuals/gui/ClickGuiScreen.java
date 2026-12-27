@@ -4,6 +4,7 @@ import dev.chatgptvisuals.ChatGPTVisuals;
 import dev.chatgptvisuals.module.ModuleCategory;
 import dev.chatgptvisuals.module.VisualModule;
 import dev.chatgptvisuals.module.setting.ModuleSetting;
+import dev.chatgptvisuals.module.setting.NumberSetting;
 import dev.chatgptvisuals.util.Animation;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
@@ -12,6 +13,7 @@ import net.minecraft.client.gui.widget.TextFieldWidget;
 import java.util.List;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import net.minecraft.text.StyleSpriteSource;
 
 public final class ClickGuiScreen extends Screen {
     private static final int PANEL_W = 690;
@@ -225,7 +227,7 @@ public final class ClickGuiScreen extends Screen {
     }
 
     private static Text ui(String value) {
-        return Text.literal(value).styled(style -> style.withFont(Identifier.of("chatgpt_visuals", "ui")));
+        return Text.literal(value).styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("chatgpt_visuals", "ui"))));
     }
 
     private static void rounded(DrawContext context, int x1, int y1, int x2, int y2, int color) {
