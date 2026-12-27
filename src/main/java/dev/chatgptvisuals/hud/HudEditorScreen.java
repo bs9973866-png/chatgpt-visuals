@@ -25,28 +25,18 @@ public final class HudEditorScreen extends Screen {
         opening.update(0.18f);
         context.fill(0, 0, width, height, 0xB805080D);
 
-        int panelW = Math.min(650, width - 32);
-        int panelH = Math.min(390, height - 32);
-        int left = (width - panelW) / 2;
-        int top = (height - panelH) / 2 + (int) ((1.0f - opening.value()) * 14);
-        context.fill(left, top, left + panelW, top + panelH, 0xE90D141E);
-        context.fill(left, top, left + panelW, top + 48, 0xFF172231);
-        context.drawTextWithShadow(textRenderer, ui("HUD EDITOR"), left + 16, top + 12, 0xFFF1F5FB);
-        context.drawTextWithShadow(textRenderer, ui("Drag to move  •  Right click to show / hide  •  Scroll to resize"),
-                left + 16, top + 29, 0xFF91A0B4);
+        for (int x = 0; x < width; x += 28) context.fill(x, 0, x + 1, height, 0x182E3B50);
+        for (int y = 0; y < height; y += 28) context.fill(0, y, width, y + 1, 0x182E3B50);
 
-        int previewL = left + 14;
-        int previewT = top + 60;
-        int previewR = left + panelW - 190;
-        int previewB = top + panelH - 14;
-        context.fill(previewL, previewT, previewR, previewB, 0xFF0A1018);
-        for (int x = previewL; x < previewR; x += 24) context.fill(x, previewT, x + 1, previewB, 0x182E3B50);
-        for (int y = previewT; y < previewB; y += 24) context.fill(previewL, y, previewR, y + 1, 0x182E3B50);
+        context.fill(14, 14, Math.min(width - 194, 350), 58, 0xD4101722);
+        context.drawTextWithShadow(textRenderer, ui("HUD EDITOR"), 26, 23, 0xFFF1F5FB);
+        context.drawTextWithShadow(textRenderer, ui("Drag elements to move  •  Right click to show / hide"),
+                26, 40, 0xFF91A0B4);
 
         for (HudElement element : ChatGPTVisuals.HUD.all()) {
             if (!element.visible()) continue;
-            int x = previewL + Math.round(element.x());
-            int y = previewT + Math.round(element.y());
+            int x = 14 + Math.round(element.x());
+            int y = 60 + Math.round(element.y());
             int w = Math.round(126 * element.scale());
             int h = Math.round(24 * element.scale());
             boolean active = element == selected;
@@ -59,43 +49,39 @@ public final class HudEditorScreen extends Screen {
             }
         }
 
-        int sideX = previewR + 12;
-        context.fill(sideX, previewT, left + panelW - 14, previewB, 0xFF111B28);
-        context.drawTextWithShadow(textRenderer, ui("ELEMENTS"), sideX + 10, previewT + 12, 0xFF9EBCE2);
-        int rowY = previewT + 32;
+        int sideX = width - 178;
+        int sideBottom = height - 14;
+        context.fill(sideX, 14, width - 14, sideBottom, 0xEE111B28);
+        context.drawTextWithShadow(textRenderer, ui("ELEMENTS"), sideX + 12, 27, 0xFF9EBCE2);
+        context.drawTextWithShadow(textRenderer, ui("Select an element"), sideX + 12, 43, 0xFF8796AA);
+
+        int rowY = 66;
         for (HudElement element : ChatGPTVisuals.HUD.all()) {
-            context.fill(sideX + 7, rowY, left + panelW - 21, rowY + 29, 0xFF1A2635);
-            context.drawTextWithShadow(textRenderer, ui(element.title()), sideX + 14, rowY + 10,
+            context.fill(sideX + 8, rowY, width - 22, rowY + 30,
+                    element == selected ? 0xFF26364B : 0xFF1A2635);
+            context.drawTextWithShadow(textRenderer, ui(element.title()), sideX + 15, rowY + 10,
                     element.visible() ? 0xFFEAF0F8 : 0xFF68778B);
             context.drawTextWithShadow(textRenderer, ui(element.visible() ? "ON" : "OFF"),
-                    left + panelW - 48, rowY + 10, element.visible() ? 0xFF9FC4FF : 0xFF718096);
-            rowY += 35;
+                    width - 53, rowY + 10, element.visible() ? 0xFF9FC4FF : 0xFF718096);
+            rowY += 36;
         }
 
         if (selected != null) {
             context.drawTextWithShadow(textRenderer, ui("SCALE  " + String.format(java.util.Locale.ROOT, "%.2f", selected.scale())),
-                    sideX + 10, previewB - 34, 0xFF9EBCE2);
+                    sideX + 12, sideBottom - 37, 0xFF9EBCE2);
             context.drawTextWithShadow(textRenderer, ui("POSITION  " + (int) selected.x() + " / " + (int) selected.y()),
-                    sideX + 10, previewB - 19, 0xFF8796AA);
+                    sideX + 12, sideBottom - 21, 0xFF8796AA);
         }
-        context.drawTextWithShadow(textRenderer, ui("ESC  •  BACK"), left + 16, top + panelH - 19, 0xFF8796AA);
+        context.drawTextWithShadow(textRenderer, ui("ESC  •  BACK"), 18, height - 24, 0xFF8796AA);
         super.render(context, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(Click click, boolean doubled) {
-        int panelW = Math.min(650, width - 32);
-        int panelH = Math.min(390, height - 32);
-        int left = (width - panelW) / 2;
-        int top = (height - panelH) / 2 + (int) ((1.0f - opening.value()) * 14);
-        int previewL = left + 14;
-        int previewT = top + 60;
-        int previewR = left + panelW - 190;
-
         if (click.button() == 0) {
             for (HudElement element : ChatGPTVisuals.HUD.all()) {
-                int x = previewL + Math.round(element.x());
-                int y = previewT + Math.round(element.y());
+                int x = 14 + Math.round(element.x());
+                int y = 60 + Math.round(element.y());
                 int w = Math.round(126 * element.scale());
                 int h = Math.round(24 * element.scale());
                 if (element.visible() && inside(click, x, y, x + w, y + h)) {
@@ -106,24 +92,25 @@ public final class HudEditorScreen extends Screen {
                     return true;
                 }
             }
-            int rowY = previewT + 32;
+
+            int rowY = 66;
             for (HudElement element : ChatGPTVisuals.HUD.all()) {
-                if (inside(click, previewR + 7, rowY, left + panelW - 21, rowY + 29)) {
+                if (inside(click, width - 170, rowY, width - 22, rowY + 30)) {
                     selected = element;
                     return true;
                 }
-                rowY += 35;
+                rowY += 36;
             }
         } else if (click.button() == 1) {
+            int rowY = 66;
             for (HudElement element : ChatGPTVisuals.HUD.all()) {
-                int x = previewL + Math.round(element.x());
-                int y = previewT + Math.round(element.y());
-                if (inside(click, x, y, x + 140, y + 32)) {
+                if (inside(click, width - 170, rowY, width - 22, rowY + 30)) {
                     selected = element;
                     element.visible(!element.visible());
                     dev.chatgptvisuals.config.ConfigManager.save();
                     return true;
                 }
+                rowY += 36;
             }
         }
         return super.mouseClicked(click, doubled);
@@ -132,11 +119,9 @@ public final class HudEditorScreen extends Screen {
     @Override
     public boolean mouseDragged(Click click, double deltaX, double deltaY) {
         if (dragging && selected != null) {
-            int previewL = (width - Math.min(650, width - 32)) / 2 + 14;
-            int previewT = (height - Math.min(390, height - 32)) / 2 + 60;
             selected.position(
-                    Math.max(0, (float) (click.x() - dragOffsetX - previewL)),
-                    Math.max(0, (float) (click.y() - dragOffsetY - previewT))
+                    Math.max(0, (float) (click.x() - dragOffsetX - 14)),
+                    Math.max(0, (float) (click.y() - dragOffsetY - 60))
             );
             return true;
         }
