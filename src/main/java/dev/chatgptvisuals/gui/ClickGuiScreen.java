@@ -10,6 +10,8 @@ import dev.chatgptvisuals.util.Animation;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.TextFieldWidget;
+import java.util.List;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
@@ -20,6 +22,25 @@ public final class ClickGuiScreen extends Screen {
     private ModuleCategory category = ModuleCategory.HUD;
     private VisualModule selected;
     private int scroll;
+    private TextFieldWidget searchField;
+
+    @Override
+    protected void init() {
+        int panelWidth = Math.min(PANEL_W, width - 28);
+        int left = (width - panelWidth) / 2;
+        int top = (height - Math.min(PANEL_H, height - 28)) / 2;
+        searchField = new TextFieldWidget(textRenderer, left + panelWidth - 202, top + 17, 176, 22, Text.literal("Search"));
+        searchField.setPlaceholder(Text.literal("Search modules..."));
+        addDrawableChild(searchField);
+    }
+
+    private List<VisualModule> visibleModules() {
+        String query = searchField == null ? "" : searchField.getText().trim().toLowerCase(java.util.Locale.ROOT);
+        return ChatGPTVisuals.MODULES.byCategory(category).stream()
+                .filter(module -> query.isEmpty() || module.name().toLowerCase(java.util.Locale.ROOT).contains(query)
+                        || module.description().toLowerCase(java.util.Locale.ROOT).contains(query))
+                .toList();
+    }
 
     public ClickGuiScreen() {
         super(Text.literal("ChatGPT Visuals"));
