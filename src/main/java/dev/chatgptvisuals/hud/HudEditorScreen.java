@@ -7,6 +7,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import net.minecraft.text.StyleSpriteSource;
 
 public final class HudEditorScreen extends Screen {
     private final Animation opening = new Animation(0.0f);
@@ -158,6 +159,6 @@ public final class HudEditorScreen extends Screen {
     }
 
     private static Text ui(String value) {
-        return Text.literal(value).styled(style -> style.withFont(Identifier.of("chatgpt_visuals", "ui")));
+        return Text.literal(value).styled(style -> style.withFont(new StyleSpriteSource.Font(Identifier.of("chatgpt_visuals", "ui"))));
     }
 }
