@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "chatgpt_visuals",
+  "version": "${version}",
+  "name": "ChatGPT Visuals",
+  "description": "A clean, animated visual client foundation with a modular Click GUI and HUD editor.",
+  "authors": ["ChatGPT Visuals"],
+  "contact": {
+    "sources": "https://github.com/bs9973866-png/chatgpt-visuals"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.chatgptvisuals.ChatGPTVisuals"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
