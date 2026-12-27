@@ -1,8 +1,11 @@
 {
   "providers": [
     {
-      "type": "reference",
-      "id": "minecraft:uniform"
+      "type": "ttf",
+      "file": "chatgpt_visuals:font/Inter-Regular.ttf",
+      "shift": [0, 0],
+      "size": 11,
+      "oversample": 2
     }
   ]
 }
