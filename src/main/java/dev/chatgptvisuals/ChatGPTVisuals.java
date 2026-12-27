@@ -1,5 +1,6 @@
 package dev.chatgptvisuals;
 
+import dev.chatgptvisuals.config.ConfigManager;
 import dev.chatgptvisuals.gui.ClickGuiScreen;
 import dev.chatgptvisuals.hud.HudEditorScreen;
 import dev.chatgptvisuals.hud.HudManager;
@@ -23,19 +24,16 @@ public final class ChatGPTVisuals implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         MODULES.registerDefaults();
+        ConfigManager.load();
         HudRenderer.register();
 
         clickGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.chatgpt_visuals.click_gui",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyBinding.Category.MISC
+                "key.chatgpt_visuals.click_gui", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT, KeyBinding.Category.MISC
         ));
         hudEditorKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.chatgpt_visuals.hud_editor",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_CONTROL,
-                KeyBinding.Category.MISC
+                "key.chatgpt_visuals.hud_editor", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_CONTROL, KeyBinding.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
