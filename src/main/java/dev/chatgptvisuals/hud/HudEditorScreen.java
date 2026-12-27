@@ -121,6 +121,7 @@ public final class HudEditorScreen extends Screen {
                 if (inside(click, x, y, x + 140, y + 32)) {
                     selected = element;
                     element.visible(!element.visible());
+                    dev.chatgptvisuals.config.ConfigManager.save();
                     return true;
                 }
             }
@@ -145,6 +146,7 @@ public final class HudEditorScreen extends Screen {
     @Override
     public boolean mouseReleased(Click click) {
         dragging = false;
+        dev.chatgptvisuals.config.ConfigManager.save();
         return super.mouseReleased(click);
     }
 
@@ -152,9 +154,16 @@ public final class HudEditorScreen extends Screen {
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (selected != null) {
             selected.scale(selected.scale() + (verticalAmount > 0 ? 0.05f : -0.05f));
+            dev.chatgptvisuals.config.ConfigManager.save();
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+    }
+
+    @Override
+    public void close() {
+        dev.chatgptvisuals.config.ConfigManager.save();
+        super.close();
     }
 
     @Override public boolean shouldPause() { return false; }
