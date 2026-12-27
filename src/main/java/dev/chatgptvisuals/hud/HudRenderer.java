@@ -1,3 +1,4 @@
+
 package dev.chatgptvisuals.hud;
 
 import dev.chatgptvisuals.ChatGPTVisuals;
@@ -30,8 +31,8 @@ public final class HudRenderer {
             String content = contentFor(element, client);
             if (content == null) continue;
 
-            int x = Math.round(element.x());
-            int y = Math.round(element.y());
+            int x = 14 + Math.round(element.x());
+            int y = 60 + Math.round(element.y());
             float scale = element.scale();
             int width = client.textRenderer.getWidth(content) + 16;
             int height = 22;
@@ -49,10 +50,8 @@ public final class HudRenderer {
 
     private static String contentFor(HudElement element, MinecraftClient client) {
         return switch (element.id()) {
-            case "watermark" -> enabled("Watermark")
-                    ? "CHATGPT VISUALS  /  1.0.0" : null;
-            case "fps" -> enabled("FPS Counter")
-                    ? "FPS  " + client.getCurrentFps() : null;
+            case "watermark" -> enabled("Watermark") ? "CHATGPT VISUALS  /  1.0.0" : null;
+            case "fps" -> enabled("FPS Counter") ? "FPS  " + client.getCurrentFps() : null;
             case "coordinates" -> enabled("Coordinates")
                     ? String.format(java.util.Locale.ROOT, "XYZ  %.1f  %.1f  %.1f",
                     client.player.getX(), client.player.getY(), client.player.getZ()) : null;
