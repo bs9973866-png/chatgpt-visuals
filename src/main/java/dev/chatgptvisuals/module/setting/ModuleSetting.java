@@ -1,5 +1,7 @@
 package dev.chatgptvisuals.module.setting;
 
+import com.google.gson.JsonElement;
+
 public abstract class ModuleSetting {
     private final String name;
     private final String description;
@@ -13,4 +15,6 @@ public abstract class ModuleSetting {
     public String description() { return description; }
     public abstract String displayValue();
     public abstract void cycle();
+    public abstract JsonElement write();
+    public abstract void read(JsonElement value);
 }
